@@ -24,6 +24,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // 1.א הזרקת ה־DbContext
 var password = Environment.GetEnvironmentVariable("password");
+Console.WriteLine($"Password length: {password?.Length ?? 0}");
 var connectionString = new MySqlConnectionStringBuilder(
       builder.Configuration.GetConnectionString("ToDoDB")
         ?? throw new InvalidOperationException("Connection string 'ToDoDB' not found."))
